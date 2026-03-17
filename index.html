@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NightShift AI — Your Business Never Sleeps</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #07080f;
+    color: #f0f0f0;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 50px;
+    border-bottom: 1px solid #12141f;
+  }
+
+  .logo {
+    font-size: 20pt;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.5px;
+  }
+
+  .logo span {
+    color: #7c5cfc;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+  }
+
+  .nav-links a {
+    color: #888;
+    text-decoration: none;
+    font-size: 10pt;
+  }
+
+  .nav-cta {
+    background: #7c5cfc;
+    color: #fff !important;
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 10pt !important;
+  }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 90px 40px 70px;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  .hero .badge {
+    display: inline-block;
+    background: #13102a;
+    border: 1px solid #7c5cfc;
+    color: #a78bfa;
+    font-size: 9pt;
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 26px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-size: 38pt;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 22px;
+    color: #ffffff;
+  }
+
+  .hero h1 span {
+    color: #7c5cfc;
+  }
+
+  .hero p {
+    font-size: 13pt;
+    color: #888;
+    margin-bottom: 40px;
+    max-width: 580px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: #7c5cfc;
+    color: #fff;
+    padding: 16px 36px;
+    border-radius: 8px;
+    font-size: 12pt;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: #7c5cfc;
+    padding: 16px 36px;
+    border-radius: 8px;
+    font-size: 12pt;
+    font-weight: bold;
+    text-decoration: none;
+    border: 1px solid #7c5cfc;
+  }
+
+  .hero-note {
+    font-size: 9pt;
+    color: #444;
+    margin-top: 14px;
+  }
+
+  /* STATS */
+  .stats {
+    background: #0d0e1a;
+    border-top: 1px solid #12141f;
+    border-bottom: 1px solid #12141f;
+    padding: 30px 40px;
+    display: flex;
+    justify-content: center;
+    gap: 70px;
+    text-align: center;
+  }
+
+  .stat .number {
+    font-size: 24pt;
+    font-weight: 800;
+    color: #7c5cfc;
+  }
+
+  .stat .label {
+    font-size: 9pt;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+
+  /* WHAT YOU GET */
+  .what {
+    padding: 80px 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .what h2 {
+    font-size: 26pt;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .what .sub {
+    text-align: center;
+    color: #666;
+    font-size: 11pt;
+    margin-bottom: 50px;
+  }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .feature {
+    background: #0d0e1a;
+    border: 1px solid #12141f;
+    border-radius: 12px;
+    padding: 28px 24px;
+    transition: border-color 0.2s;
+  }
+
+  .feature:hover {
+    border-color: #7c5cfc;
+  }
+
+  .feature .icon {
+    font-size: 24pt;
+    margin-bottom: 14px;
+  }
+
+  .feature h3 {
+    font-size: 12pt;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .feature p {
+    font-size: 10pt;
+    color: #666;
+    line-height: 1.6;
+  }
+
+  /* PACKAGE */
+  .package {
+    background: #0d0e1a;
+    border-top: 1px solid #12141f;
+    border-bottom: 1px solid #12141f;
+    padding: 80px 40px;
+    text-align: center;
+  }
+
+  .package h2 {
+    font-size: 26pt;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  .package .sub {
+    color: #666;
+    font-size: 11pt;
+    margin-bottom: 50px;
+  }
+
+  .package-box {
+    max-width: 580px;
+    margin: 0 auto;
+    background: #07080f;
+    border: 1px solid #7c5cfc;
+    border-radius: 16px;
+    padding: 40px;
+    text-align: left;
+  }
+
+  .package-box .price {
+    font-size: 40pt;
+    font-weight: 800;
+    color: #7c5cfc;
+    margin-bottom: 4px;
+  }
+
+  .package-box .price span {
+    font-size: 13pt;
+    color: #555;
+    font-weight: normal;
+  }
+
+  .package-box .monthly {
+    font-size: 10pt;
+    color: #555;
+    margin-bottom: 30px;
+  }
+
+  .package-box .monthly strong {
+    color: #a78bfa;
+  }
+
+  .includes {
+    list-style: none;
+    margin-bottom: 30px;
+  }
+
+  .includes li {
+    font-size: 10.5pt;
+    color: #ccc;
+    padding: 8px 0;
+    border-bottom: 1px solid #12141f;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .includes li:last-child {
+    border-bottom: none;
+  }
+
+  .includes li .check {
+    color: #7c5cfc;
+    font-weight: bold;
+    font-size: 13pt;
+  }
+
+  .package-cta {
+    display: block;
+    background: #7c5cfc;
+    color: #fff;
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 13pt;
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+  }
+
+  /* HOW IT WORKS */
+  .how {
+    padding: 80px 40px;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .how h2 {
+    font-size: 26pt;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .step .num {
+    min-width: 40px;
+    height: 40px;
+    background: #7c5cfc;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 12pt;
+  }
+
+  .step .text strong {
+    font-size: 12pt;
+    color: #fff;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .step .text p {
+    font-size: 10pt;
+    color: #666;
+  }
+
+  /* ABOUT */
+  .about {
+    background: #0d0e1a;
+    border-top: 1px solid #12141f;
+    border-bottom: 1px solid #12141f;
+    padding: 80px 40px;
+    max-width: 100%;
+  }
+
+  .about-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    gap: 50px;
+    align-items: center;
+  }
+
+  .about-photo {
+    min-width: 160px;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: #1a1a2e;
+    border: 3px solid #7c5cfc;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60pt;
+  }
+
+  .about-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .about-text h2 {
+    font-size: 22pt;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .about-text .title {
+    color: #7c5cfc;
+    font-size: 10pt;
+    margin-bottom: 16px;
+  }
+
+  .about-text p {
+    font-size: 10.5pt;
+    color: #777;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #07080f;
+    border: 1px solid #1a2a1a;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 9.5pt;
+    color: #4ade80;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    background: #4ade80;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.3; }
+    100% { opacity: 1; }
+  }
+
+  /* CTA BOTTOM */
+  .cta-bottom {
+    text-align: center;
+    padding: 80px 40px;
+  }
+
+  .cta-bottom h2 {
+    font-size: 28pt;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+
+  .cta-bottom p {
+    color: #666;
+    font-size: 11pt;
+    margin-bottom: 34px;
+  }
+
+  .cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 9pt;
+    color: #2a2a2a;
+    border-top: 1px solid #12141f;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Night<span>Shift</span> AI</div>
+  <div class="nav-links">
+    <a href="#what">What You Get</a>
+    <a href="#about">About</a>
+    <a href="mailto:adjusternwachukwu@gmail.com" class="nav-cta">Get Started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">AI Customer Service for Small Businesses</div>
+  <h1>Your Business<br><span>Never Sleeps</span><br>Again</h1>
+  <p>A complete AI customer service system delivered to your door. Plug in. Power on. Let it run 24/7 while you focus on what matters.</p>
+  <div class="hero-buttons">
+    <a href="mailto:adjusternwachukwu@gmail.com" class="btn-primary">Get My Setup</a>
+    <a href="#what" class="btn-secondary">See What's Included</a>
+  </div>
+  <div class="hero-note">No tech skills required. We set everything up for you.</div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="number">24/7</div>
+    <div class="label">Always Responding</div>
+  </div>
+  <div class="stat">
+    <div class="number">&lt;5s</div>
+    <div class="label">Response Time</div>
+  </div>
+  <div class="stat">
+    <div class="number">100%</div>
+    <div class="label">Your Data, Private</div>
+  </div>
+  <div class="stat">
+    <div class="number">1 day</div>
+    <div class="label">Setup Time</div>
+  </div>
+</div>
+
+<!-- WHAT YOU GET -->
+<div class="what" id="what">
+  <h2>Everything Included</h2>
+  <p class="sub">One box. One setup. Everything you need to automate your customer service.</p>
+  <div class="features">
+
+    <div class="feature">
+      <div class="icon">🖥️</div>
+      <h3>Mac Mini Private Server</h3>
+      <p>Your own hardware. No monthly cloud fees. Your data never leaves your building.</p>
+    </div>
+
+    <div class="feature">
+      <div class="icon">🔒</div>
+      <h3>Secure Private Network</h3>
+      <p>Dedicated router configured for maximum security. Your customers data is protected.</p>
+    </div>
+
+    <div class="feature">
+      <div class="icon">🤖</div>
+      <h3>AI Chat Agent (ClawBot)</h3>
+      <p>Answers questions, handles inquiries, qualifies leads, books appointments. All automated.</p>
+    </div>
+
+    <div class="feature">
+      <div class="icon">🖼️</div>
+      <h3>Image AI Built In</h3>
+      <p>Generate product images, marketing visuals, and more — right from your own server.</p>
+    </div>
+
+    <div class="feature">
+      <div class="icon">📱</div>
+      <h3>Works on Any Platform</h3>
+      <p>Website chat, WhatsApp, Instagram DMs, email. Your AI is everywhere your customers are.</p>
+    </div>
+
+    <div class="feature">
+      <div class="icon">👨🏾‍💻</div>
+      <h3>Direct Access to Your Dev</h3>
+      <p>You get my personal contact. Real human support when you need it. Not a ticket system.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- PACKAGE -->
+<div class="package">
+  <h2>One Package. Everything You Need.</h2>
+  <p class="sub">No hidden fees. No confusing tiers. Just one complete setup.</p>
+
+  <div class="package-box">
+    <div class="price">$5,500 <span>one-time</span></div>
+    <div class="monthly">Then just <strong>$150/mo</strong> for updates, maintenance, and priority support</div>
+
+    <ul class="includes">
+      <li><span class="check">✓</span> Mac Mini (pre-configured, ready to run)</li>
+      <li><span class="check">✓</span> Secure router and private network setup</li>
+      <li><span class="check">✓</span> ClawBot AI installed and trained on your business</li>
+      <li><span class="check">✓</span> Image AI (generate visuals on demand)</li>
+      <li><span class="check">✓</span> Integration with your website and platforms</li>
+      <li><span class="check">✓</span> Full remote setup by Jude Nwachukwu (software dev)</li>
+      <li><span class="check">✓</span> 30-day hands-on onboarding support</li>
+      <li><span class="check">✓</span> Direct access to your dev team 24/7</li>
+    </ul>
+
+    <a href="mailto:adjusternwachukwu@gmail.com" class="package-cta">I Want This Setup</a>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="how">
+  <h2>How It Works</h2>
+  <div class="steps">
+
+    <div class="step">
+      <div class="num">1</div>
+      <div class="text">
+        <strong>You reach out</strong>
+        <p>Email or message us. Tell us about your business and what you need the AI to handle.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">2</div>
+      <div class="text">
+        <strong>We configure everything</strong>
+        <p>We build your AI agent, train it on your business, set up your server and network remotely.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">3</div>
+      <div class="text">
+        <strong>Your box ships to you</strong>
+        <p>Plug it in. Connect to your router. Your AI is live. No tech skills needed.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">4</div>
+      <div class="text">
+        <strong>You go back to running your business</strong>
+        <p>Your AI handles customer questions at 3am, on weekends, on holidays. You just check in when you want.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="about" id="about">
+  <div class="about-inner">
+    <div class="about-photo">
+      👤
+    </div>
+    <div class="about-text">
+      <h2>Jude Nwachukwu</h2>
+      <div class="title">Software Developer and AI Infrastructure Engineer</div>
+      <p>I build AI systems that work in the real world. I have shipped autonomous agents, market intelligence platforms, and quantum computing infrastructure — and now I am making that same technology accessible to small business owners who just want it to work without needing a computer science degree.</p>
+      <p>When you buy NightShift AI you get direct access to me. Not a support ticket. Not a chatbot. Me.</p>
+      <div class="availability">
+        <div class="dot"></div>
+        Available now — limited setups this month
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA BOTTOM -->
+<div class="cta-bottom">
+  <h2>Ready to Run 24/7?</h2>
+  <p>Limited setups available this month. Reach out and let us build yours.</p>
+  <div class="cta-buttons">
+    <a href="mailto:adjusternwachukwu@gmail.com" class="btn-primary">Get My Setup — $5,500</a>
+    <a href="https://www.linkedin.com/in/jude-nwachukwu-bbb7543b5/" class="btn-secondary">Connect on LinkedIn</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>NightShift AI by Jude Nwachukwu &nbsp;|&nbsp; adjusternwachukwu@gmail.com &nbsp;|&nbsp; Powered by gpupulse.dev</p>
+</footer>
+
+</body>
+</html>
